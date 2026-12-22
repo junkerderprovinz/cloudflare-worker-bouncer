@@ -23,6 +23,11 @@ permissions:
 env:
   IMAGE_NAME: ghcr.io/junkerderprovinz/cloudflare-worker-bouncer
 
+# Two builds at once could leave latest on different images in the two registries.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-and-push:
     name: Build & Push
