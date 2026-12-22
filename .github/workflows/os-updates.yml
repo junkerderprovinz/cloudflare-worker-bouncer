@@ -1,0 +1,20 @@
+name: OS updates
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    permissions:
+      contents: read
+      packages: write
+    uses: junkerderprovinz/junkerderprovinz/.github/workflows/os-updates.yml@0914273a43ac37d663d71be4605570114809b7cf # main
+    with:
+      dockerhub-user: ${{ vars.DOCKERHUB_USERNAME }}
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}

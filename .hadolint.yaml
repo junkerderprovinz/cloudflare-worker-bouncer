@@ -1,0 +1,6 @@
+failure-threshold: warning
+ignored:
+  # Alpine drops old package versions, so a pinned one breaks the weekly build.
+  - DL3018
+  # The Go libraries follow their newest release, see the Dockerfile.
+  - DL3062
