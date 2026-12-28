@@ -18,7 +18,7 @@ RUN pkg=github.com/crowdsecurity/go-cs-lib/version \
         -ldflags "-s -X $pkg.Version=$BOUNCER_VERSION -X $pkg.Tag=$(git rev-parse HEAD) -X $pkg.BuildDate=$(git log -1 --format=%cd --date=format:%F_%T) -X $pkg.System=docker" \
         -o /out/crowdsec-cloudflare-worker-bouncer
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 LABEL org.opencontainers.image.title="CrowdSec Cloudflare Worker Bouncer" \
       org.opencontainers.image.description="CrowdSec's Cloudflare Worker bouncer on current Go and Alpine, rebuilt every week" \
